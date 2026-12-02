@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TravelGo – Book Flights, Trains &amp; Buses</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#">✈ Travel<span>Go</span></a>
+    <nav>
+      <a href="#search">Book</a>
+      <a href="#offers">Offers</a>
+      <button id="myBookings" class="ghost">🎫 My Bookings</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-in">
+      <h1>Your journey starts here</h1>
+      <p>Compare and book flights, trains and buses across India in seconds.</p>
+
+      <div class="search" id="search">
+        <div class="modes" id="modes">
+          <button data-m="flight" class="on">✈ Flights</button>
+          <button data-m="train">🚆 Trains</button>
+          <button data-m="bus">🚌 Buses</button>
+        </div>
+        <form id="sform" novalidate>
+          <div class="f ac"><label for="from">From</label><input id="from" autocomplete="off" placeholder="City"><div class="dd" hidden></div></div>
+          <button type="button" id="swap" class="swap" aria-label="Swap">⇄</button>
+          <div class="f ac"><label for="to">To</label><input id="to" autocomplete="off" placeholder="City"><div class="dd" hidden></div></div>
+          <div class="f"><label for="date">Date</label><input type="date" id="date"></div>
+          <div class="f small"><label for="pax">Passengers</label><select id="pax"></select></div>
+          <button class="btn search-btn" type="submit">Search</button>
+        </form>
+        <div id="serr" class="err" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="results" hidden>
+      <div class="rhead"><h2 id="rtitle"></h2>
+        <select id="sort"><option value="price">Cheapest first</option><option value="dep">Earliest departure</option><option value="dur">Shortest duration</option></select>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <section id="offers" class="offers">
+      <h2>Popular offers</h2>
+      <div class="ogrid">
+        <div class="offer o1"><span>✈</span><b>FLY15</b>Flat 15% off on flights</div>
+        <div class="offer o2"><span>🚆</span><b>RAILEASY</b>Zero convenience fee on trains</div>
+        <div class="offer o3"><span>🚌</span><b>BUS100</b>₹100 off on your first bus ride</div>
+        <div class="offer o4"><span>🧳</span><b>FREE CANCEL</b>Free cancellation up to 24 hrs</div>
+      </div>
+    </section>
+
+    <section class="why">
+      <div>🔒<b>Secure bookings</b>Your details are protected</div>
+      <div>💬<b>24×7 support</b>We are always here to help</div>
+      <div>⚡<b>Instant confirmation</b>Tickets in seconds</div>
+    </section>
+  </main>
+
+  <footer>© 2026 TravelGo · Demo booking app, no real tickets are issued</footer>
+
+  <div class="modal" id="bookModal" hidden>
+    <div class="box" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+      <button class="x" data-close>✕</button>
+      <h3 id="mtitle">Passenger details</h3>
+      <div class="summary" id="summary"></div>
+      <form id="bform" novalidate>
+        <label for="pname">Full name</label>
+        <input id="pname" autocomplete="name" placeholder="As on your ID proof">
+        <label for="phone">Phone number <span class="req">*</span></label>
+        <div class="phone"><span>+91</span><input id="phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number"></div>
+        <label for="addr">Home address <span class="req">*</span></label>
+        <textarea id="addr" rows="3" autocomplete="street-address" placeholder="House no, street, city, state, PIN code"></textarea>
+        <div id="berr" class="err" hidden></div>
+        <button class="btn" type="submit" id="pay">Confirm booking</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="doneModal" hidden>
+    <div class="box center">
+      <button class="x" data-close>✕</button>
+      <div class="tick">✔</div>
+      <h3>Booking confirmed!</h3>
+      <p class="muted">Your booking ID</p>
+      <div class="pnr" id="pnr"></div>
+      <div class="summary" id="doneSummary"></div>
+      <button class="btn" data-close>Done</button>
+    </div>
+  </div>
+
+  <div class="modal" id="myModal" hidden>
+    <div class="box">
+      <button class="x" data-close>✕</button>
+      <h3>My Bookings</h3>
+      <div id="myList"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
